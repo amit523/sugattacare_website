@@ -88,7 +88,10 @@ export async function onRequestPost({ request, env }) {
   if (Number(request.headers.get('Content-Length') || 0) > 20000) return json({ error: 'Request is too large.' }, 413, headers);
   if (isRateLimited(request.headers.get('CF-Connecting-IP') || 'unknown')) return json({ error: 'Too many messages. Please try again later.' }, 429, { ...headers, 'Retry-After': '600' });
   try {
-    const body = await request.json();
+    const rawBody = await request.text();
+    if (rawBody.length > 20000) return json({ error: 'Request is too large.' }, 413, headers);
+    let body;
+    try { body = JSON.parse(rawBody || '{}'); } catch { return json({ error: 'Invalid request body.' }, 400, headers); }
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Invalid request body.' }, 400, headers);
     if (body.website) return json({ ok: true }, 200, headers);
     const data = { name: clean(body.name, 100), contact: clean(body.contact, 160), reason: clean(body.reason, 80), message: clean(body.message, 2000) };

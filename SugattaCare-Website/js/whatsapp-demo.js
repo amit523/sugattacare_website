@@ -1,7 +1,8 @@
-const phone = '918750804069';
+const phone = '917338434338';
 const followUp = document.querySelector('.follow-up');
 const followUpText = document.querySelector('.follow-up-text');
 const sendLink = document.querySelector('.send-whatsapp');
+sendLink.href = `https://wa.me/${phone}`;
 document.querySelectorAll('.quick-actions button').forEach((button) => {
   button.addEventListener('click', () => {
     const message = button.dataset.message;

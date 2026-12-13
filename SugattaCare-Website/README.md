@@ -43,13 +43,25 @@ Then open `http://localhost:4173`. Opening `index.html` directly or using Live S
 
 The contact form posts to the local Node server, which sends the message through Resend. The Resend API key stays server-side and is never sent to the browser.
 
-1. Copy `.env.example` to `.env`.
-2. Add your Resend API key.
-3. Set `CONTACT_FROM_EMAIL` to a sender address from a verified Resend domain.
-4. Run `npm start` from this folder.
-5. Open `http://localhost:4173`.
+1. In Resend, add your domain under **Domains** and publish every SPF/DKIM DNS record Resend provides. Wait until the domain is verified.
+2. Create a sending-only API key. Restrict it to the verified domain when Resend offers that option.
+3. Copy `.env.example` to `.env` and set `RESEND_API_KEY`.
+4. Set `CONTACT_FROM_EMAIL` to an address on the verified domain, for example `Sugatta Care Foundation <hello@example.org>`. Do not use `onboarding@resend.dev` in production.
+5. Set `CONTACT_TO_EMAIL` to the inbox where you want website messages delivered.
+6. Run `npm start` from this folder.
+7. Open `http://localhost:4173` and submit a test message.
 
 The frontend uses `POST /api/contact`; the server validates the fields, applies a small rate limit and sends the email to `CONTACT_TO_EMAIL`.
+
+## Production deployment checklist
+
+- Copy `.env.example` to `.env` only on the server. Never commit or upload `.env`.
+- Set `NODE_ENV=production`, a verified Resend sender, and your exact public website origin(s) in `ALLOWED_ORIGIN` (comma-separated if both apex and `www` are used).
+- Put the Node server behind an HTTPS reverse proxy or a managed platform. Set `TRUST_PROXY=true` only when that proxy is configured and trusted.
+- If the frontend is hosted on GitHub Pages and the Node server is hosted elsewhere, change the frontend API URL from relative `/api/contact` to the HTTPS backend URL and add the GitHub Pages/custom-domain origin to `ALLOWED_ORIGIN`.
+- Keep GitHub, hosting, and Resend accounts protected with two-factor authentication. Rotate the Resend key immediately if it has ever been exposed.
+- Use a CAPTCHA or bot challenge at the edge if spam becomes significant. The API already includes origin checks, input validation, security headers, and per-IP rate limiting.
+- Confirm the deployed site redirects HTTP to HTTPS, the API key is present only in server environment variables, `/server.js`, `/.env`, and `/package.json` are not publicly downloadable, and Resend logs show successful delivery.
 
 ## Existing behavior
 

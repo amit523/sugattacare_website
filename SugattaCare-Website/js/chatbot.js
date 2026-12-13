@@ -66,7 +66,7 @@ var KB=[
  a:["Sugatta Care Foundation is a registered Section 8 non-profit company in Jind, Haryana (CIN U86909HR2025NPL134592). By law, we cannot pay profits to anyone. We bring health, comfort and learning to children, elders, women and rural families.","सुगत्ता केयर फ़ाउंडेशन जींद, हरियाणा में पंजीकृत धारा 8 की गैर-लाभकारी कंपनी है (CIN U86909HR2025NPL134592)। क़ानून के अनुसार हम किसी को मुनाफ़ा नहीं दे सकते। हम बच्चों, बुज़ुर्गों, महिलाओं और ग्रामीण परिवारों तक सेहत, सुकून और शिक्षा पहुँचाते हैं।"],
  c:[{l:["See who we are","हमारे बारे में देखें"],f:go("about")}]},
 {id:"contact",re:/contact|email|mail|phone|call|number|whatsapp|address|office|location|jind|haryana|reach|संपर्क|ईमेल|फ़ोन|फोन|नंबर|पता|जींद|हरियाणा|व्हाट्सऐप/,
- a:["You can write to us at sugattacarefoundation@gmail.com or message us on WhatsApp at 8750804069. We read every message.","आप हमें sugattacarefoundation@gmail.com पर लिख सकते हैं या व्हाट्सऐप पर 8750804069 पर संदेश भेज सकते हैं। हम हर संदेश पढ़ते हैं।"],
+ a:["You can write to us at sugattacarefoundation@gmail.com or message us on WhatsApp at 7338434338. We read every message.","आप हमें sugattacarefoundation@gmail.com पर लिख सकते हैं या व्हाट्सऐप पर 7338434338 पर संदेश भेज सकते हैं। हम हर संदेश पढ़ते हैं।"],
  c:[CP,{l:["Open the contact form","संपर्क फ़ॉर्म खोलें"],f:go("contact")}]}
 ];
 var TOP=[["donate","Donate","दान करें"],["monthly","Give monthly","हर महीने दान"],["tax","Tax receipt (80G)","टैक्स रसीद (80G)"],["volunteer","Volunteer","स्वयंसेवक बनें"],["camp","Health camp","स्वास्थ्य शिविर"],["contact","Contact us","संपर्क करें"]];

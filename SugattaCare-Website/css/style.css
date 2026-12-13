@@ -1,6 +1,5 @@
 :root{--bg:#F8F6F9;--surface:#fff;--ink:#16302F;--muted:#58706F;--teal:#1F7F82;--deep:#0F4B4E;--lav:#9C86CE;--lav-soft:#EEE9F7;--line:#E2DDE8;--on-deep:#F2EEF8;color-scheme:light;
 box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0E1B1C;--surface:#152728;--ink:#EAF2F1;--muted:#9DB4B3;--teal:#5CC0C2;--deep:#0A3235;--lav:#B9A6E6;--lav-soft:#221E33;--line:#27393A;--on-deep:#F2EEF8;color-scheme:dark}}
 :root[data-theme="dark"]{--bg:#0E1B1C;--surface:#152728;--ink:#EAF2F1;--muted:#9DB4B3;--teal:#5CC0C2;--deep:#0A3235;--lav:#B9A6E6;--lav-soft:#221E33;--line:#27393A;--on-deep:#F2EEF8;color-scheme:dark}
 html{scroll-behavior:smooth;scroll-padding-top:calc(env(safe-area-inset-top,0px) + 76px)}
 *{box-sizing:border-box}
@@ -269,6 +268,11 @@ section.strip{padding:4px 0 18px}.strip .wrap{display:grid;grid-template-columns
 .ab{padding:9px 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:700 .95rem "Nunito Sans",sans-serif;cursor:pointer}
 .ab[aria-pressed="true"]{background:var(--deep);color:#fff;border-color:var(--deep)}#ao{margin:10px 0 0;font-size:.98rem}
 .lang{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 14px;border-radius:999px;font:700 .9rem "Nunito Sans",sans-serif;cursor:pointer}.lang:hover{background:var(--lav-soft)}
+.theme-toggle{width:38px;height:38px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:50%;font:700 1.25rem/1 system-ui,sans-serif;cursor:pointer;transition:background .2s ease,transform .2s ease}.theme-toggle:hover{background:var(--lav-soft);transform:rotate(-12deg)}
+:root[data-theme="dark"] body::before{background:var(--bg)}
+:root[data-theme="dark"] .strip{background:#092f32}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .docs,:root[data-theme="dark"] .social-follow,:root[data-theme="dark"] details{box-shadow:0 12px 28px -18px rgba(0,0,0,.7)}
+:root[data-theme="dark"] input,:root[data-theme="dark"] select,:root[data-theme="dark"] textarea{background:#1b3031;color:var(--ink);border-color:var(--line)}
 .activity-tabs{display:flex;gap:8px;margin-top:28px;border-bottom:1px solid var(--line)}.activity-tab{border:0;background:transparent;color:var(--muted);padding:10px 17px;margin-bottom:-1px;border-bottom:2px solid transparent;font:700 .9rem "Nunito Sans",sans-serif;cursor:pointer}.activity-tab.active{color:var(--teal);border-color:var(--teal)}.activity-toolbar{display:flex;align-items:center;justify-content:space-between;gap:16px;margin-top:16px;color:var(--muted);font-size:.82rem}.activity-controls{display:flex;gap:7px}.activity-arrow{width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:var(--surface);color:var(--teal);font-size:1.1rem;cursor:pointer}.activity-arrow:hover:not(:disabled){border-color:var(--teal);background:var(--lav-soft)}.activity-arrow:disabled{opacity:.35;cursor:not-allowed}.camps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:12px;min-height:300px}.camp{display:flex;flex-direction:column;min-height:300px}.camp.completed{background:var(--surface)}.camp-top{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:18px}.camp .d{font:600 1.3rem Fraunces,Georgia,serif;color:var(--teal);line-height:1.1}.camp-top span{font-size:.68rem;letter-spacing:.08em;color:var(--teal);font-weight:700;text-align:right;line-height:1.25}.camp h3{font-size:1.25rem;max-width:220px}.camp-meta{font-size:.85rem;color:var(--muted);margin-top:12px}.camp-action{margin-top:auto;padding-top:18px}.camp .btn b{font-size:1rem;margin-left:5px}.activity-done{display:inline-block;color:var(--teal);font-size:.84rem;font-weight:700;padding:9px 14px;border:1px solid var(--line);border-radius:999px}.activity-empty{min-height:160px;grid-column:1/-1}.activity-empty h3{max-width:none}
 @media(max-width:999px){.camps{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:699px){.camps{grid-template-columns:1fr}.activity-tab{padding-left:12px;padding-right:12px}}
@@ -318,5 +322,20 @@ section.strip{padding:4px 0 18px}.strip .wrap{display:grid;grid-template-columns
 .chip{border:1px solid var(--lav);background:var(--surface);color:var(--ink);border-radius:999px;padding:7px 13px;font:700 .84rem "Nunito Sans",sans-serif;cursor:pointer;text-align:left}
 .chip:hover{background:var(--lav-soft);border-color:var(--teal)}
 .cbf{display:flex;gap:8px;padding:10px;border-top:1px solid var(--line);background:var(--surface)}
+.cbf input{background:var(--surface);color:var(--ink)}
+:root[data-theme="dark"] .hero{background:radial-gradient(ellipse at 82% 45%,rgba(92,192,194,.12),transparent 38%),linear-gradient(180deg,#102526 0%,var(--bg) 100%)}
+:root[data-theme="dark"] .alt,:root[data-theme="dark"] .social-follow,:root[data-theme="dark"] .panel .how{background:var(--lav-soft)}
+:root[data-theme="dark"] .card,:root[data-theme="dark"] .panel,:root[data-theme="dark"] .facts,:root[data-theme="dark"] .shot,:root[data-theme="dark"] .slide,:root[data-theme="dark"] .sl,:root[data-theme="dark"] .activity-arrow{background:var(--surface)}
+:root[data-theme="dark"] .art img,:root[data-theme="dark"] .art svg{background:#1b3031}
+:root[data-theme="dark"] .photo-card{background:var(--surface);border-color:var(--line)}
+:root[data-theme="dark"] .docs a{background:var(--surface);color:var(--ink)}
+:root[data-theme="dark"] .mlinks.open{background:var(--bg)}
+:root[data-theme="dark"] .tax .card h3,:root[data-theme="dark"] .panel .how>b,:root[data-theme="dark"] .human-note,:root[data-theme="dark"] .amt b{color:var(--teal)!important}
+:root[data-theme="dark"] .card .ic{background:#223638;border-color:rgba(185,166,230,.25)}
+.camps{min-height:0}
+.activity-empty{min-height:0;padding:24px 27px}
+.activity-empty h3{margin:0 0 8px}
+.activity-empty p{margin:0;line-height:1.6}
+.activity-empty .camp-action{margin-top:16px;padding-top:0}
 .cbf input{flex:1;min-width:0;padding:10px 14px}.cbf .btn{padding:10px 18px}
 @media(prefers-reduced-motion:reduce){.m.typing{animation:none}}

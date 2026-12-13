@@ -3,6 +3,9 @@
   "private": true,
   "version": "1.0.0",
   "description": "Sugatta Care Foundation website with Resend contact delivery",
-  "scripts": { "start": "node server.js" },
+  "scripts": {
+    "start": "node backend/server.js",
+    "build": "sh scripts/build-pages.sh"
+  },
   "engines": { "node": ">=18" }
 }

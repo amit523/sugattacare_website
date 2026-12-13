@@ -21,7 +21,7 @@ SugattaCare-Organized/
 
 ## Run in VS Code
 
-For the contact form and Resend API to work, use Node.js 18 or newer:
+For local contact-form testing with the Node fallback server, use Node.js 18 or newer:
 
 ```bash
 cp .env.example .env
@@ -30,6 +30,15 @@ npm start
 ```
 
 Then open `http://localhost:4173`. Opening `index.html` directly or using Live Server will show the page, but the `/api/contact` endpoint will not be available.
+
+## Production structure
+
+- `css/`, `js/`, `assets/`, and the HTML files are public frontend files.
+- `functions/api/contact.js` is the Cloudflare Pages server-side email endpoint.
+- `backend/server.js` is only a local Node fallback for testing; it is not copied into the Cloudflare Pages `dist/` output.
+- `scripts/build-pages.sh` creates the production output directory.
+
+For Cloudflare Pages, set the build command to `npm run build` and the output directory to `dist`. Pages Functions remain in the project-root `functions/` directory and are deployed separately from static output.
 
 ## What was organized
 

@@ -4,10 +4,10 @@ const fs = require('node:fs');
 const path = require('node:path');
 const { URL } = require('node:url');
 
+const ROOT = path.resolve(__dirname, '..');
 loadEnvFile();
 
 const PORT = Number(process.env.PORT || 4173);
-const ROOT = __dirname;
 const RESEND_API_KEY = process.env.RESEND_API_KEY;
 const CONTACT_TO_EMAIL = process.env.CONTACT_TO_EMAIL;
 const CONTACT_FROM_EMAIL = process.env.CONTACT_FROM_EMAIL;
@@ -19,7 +19,7 @@ const MIME_TYPES = { '.html': 'text/html; charset=utf-8', '.css': 'text/css; cha
 const recentRequests = new Map();
 
 function loadEnvFile() {
-  const file = path.join(__dirname, '.env');
+  const file = path.join(ROOT, '.env');
   if (!fs.existsSync(file)) return;
   fs.readFileSync(file, 'utf8').split(/\r?\n/).forEach((line) => {
     const match = line.match(/^\s*([A-Z0-9_]+)\s*=\s*(.*)\s*$/);
@@ -187,7 +187,7 @@ const server = http.createServer(async (req, res) => {
   if (req.method !== 'GET' && req.method !== 'HEAD') return sendJson(res, 405, { error: 'Method not allowed' });
   let requested;
   try { requested = decodeURIComponent(requestUrl.pathname === '/' ? '/index.html' : requestUrl.pathname); } catch { return sendJson(res, 400, { error: 'Invalid request path.' }); }
-  if (requested.split('/').some((part) => part.startsWith('.')) || requested === '/server.js' || requested === '/package.json' || requested.startsWith('/node_modules/')) return sendJson(res, 404, { error: 'Not found' });
+  if (requested.split('/').some((part) => part.startsWith('.')) || requested === '/server.js' || requested === '/package.json' || requested.startsWith('/backend/') || requested.startsWith('/functions/') || requested.startsWith('/node_modules/')) return sendJson(res, 404, { error: 'Not found' });
   const filePath = path.resolve(ROOT, `.${requested}`);
   if (!filePath.startsWith(path.resolve(ROOT) + path.sep)) return sendJson(res, 403, { error: 'Forbidden' });
   fs.stat(filePath, (error, stats) => {
